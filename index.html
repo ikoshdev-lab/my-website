@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Auto - Luxury Car Dealership</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <div class="logo-gradient">PREMIUM</div>
+                    <div class="logo-text">AUTO</div>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Mashina qidirish...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    
+                    <div class="language-selector">
+                        <button class="lang-btn" id="langBtn">
+                            <span class="current-lang">UZ</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="lang-dropdown" id="langDropdown">
+                            <a href="#" data-lang="uz">O'zbek</a>
+                            <a href="#" data-lang="en">English</a>
+                            <a href="#" data-lang="ru">Русский</a>
+                        </div>
+                    </div>
+                    
+                    <button class="auth-btn" id="loginBtn">
+                        <i class="fas fa-user"></i>
+                        <span>Kirish</span>
+                    </button>
+                </div>
+            </div>
+            
+            <nav class="navbar">
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link active">Bosh sahifa</a></li>
+                    <li class="dropdown">
+                        <a href="#catalog" class="nav-link">
+                            Mashinalar katalogi
+                            <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <div class="mega-menu">
+                            <div class="mega-menu-content">
+                                <div class="filter-section">
+                                    <h3>Brend bo'yicha</h3>
+                                    <div class="brand-grid">
+                                        <a href="#" class="brand-item" data-brand="toyota">
+                                            <img src="https://via.placeholder.com/60x40/FF6B6B/FFFFFF?text=TOYOTA" alt="Toyota">
+                                            <span>Toyota</span>
+                                        </a>
+                                        <a href="#" class="brand-item" data-brand="bmw">
+                                            <img src="https://via.placeholder.com/60x40/4ECDC4/FFFFFF?text=BMW" alt="BMW">
+                                            <span>BMW</span>
+                                        </a>
+                                        <a href="#" class="brand-item" data-brand="mercedes">
+                                            <img src="https://via.placeholder.com/60x40/45B7D1/FFFFFF?text=MERC" alt="Mercedes">
+                                            <span>Mercedes</span>
+                                        </a>
+                                        <a href="#" class="brand-item" data-brand="ferrari">
+                                            <img src="https://via.placeholder.com/60x40/FF6B6B/FFFFFF?text=FERR" alt="Ferrari">
+                                            <span>Ferrari</span>
+                                        </a>
+                                        <a href="#" class="brand-item" data-brand="lamborghini">
+                                            <img src="https://via.placeholder.com/60x40/FFA07A/FFFFFF?text=LAMB" alt="Lamborghini">
+                                            <span>Lamborghini</span>
+                                        </a>
+                                        <a href="#" class="brand-item" data-brand="tesla">
+                                            <img src="https://via.placeholder.com/60x40/E0E0E0/000000?text=TESLA" alt="Tesla">
+                                            <span>Tesla</span>
+                                        </a>
+                                        <a href="#" class="brand-item" data-brand="audi">
+                                            <img src="https://via.placeholder.com/60x40/000000/FFFFFF?text=AUDI" alt="Audi">
+                                            <span>Audi</span>
+                                        </a>
+                                        <a href="#" class="brand-item" data-brand="porsche">
+                                            <img src="https://via.placeholder.com/60x40/FF0000/FFFFFF?text=PORSCHE" alt="Porsche">
+                                            <span>Porsche</span>
+                                        </a>
+                                    </div>
+                                </div>
+                                
+                                <div class="filter-section">
+                                    <h3>Tur bo'yicha</h3>
+                                    <div class="type-filters">
+                                        <a href="#" class="filter-chip" data-type="sedan">Sedan</a>
+                                        <a href="#" class="filter-chip" data-type="suv">SUV</a>
+                                        <a href="#" class="filter-chip" data-type="sport">Sport</a>
+                                        <a href="#" class="filter-chip" data-type="electric">Electric</a>
+                                        <a href="#" class="filter-chip" data-type="hybrid">Hybrid</a>
+                                    </div>
+                                </div>
+                                
+                                <div class="filter-section">
+                                    <h3>Yil bo'yicha</h3>
+                                    <select class="filter-select" id="yearFilter">
+                                        <option value="">Barcha yillar</option>
+                                        <option value="2024">2024</option>
+                                        <option value="2023">2023</option>
+                                        <option value="2022">2022</option>
+                                        <option value="2021">2021</option>
+                                        <option value="2020">2020</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="filter-section">
+                                    <h3>Narx diapazoni</h3>
+                                    <div class="price-range">
+                                        <input type="range" id="priceMin" min="0" max="500000" value="0" step="1000">
+                                        <input type="range" id="priceMax" min="0" max="500000" value="500000" step="1000">
+                                        <div class="price-display">
+                                            <span id="priceMinDisplay">$0</span> - <span id="priceMaxDisplay">$500,000</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="#premium" class="nav-link">Premium takliflar</a></li>
+                    <li><a href="#services" class="nav-link">Xizmatlar</a></li>
+                    <li><a href="#news" class="nav-link">Yangiliklar</a></li>
+                    <li><a href="#contact" class="nav-link">Kontaktlar</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-video">
+            <video autoplay muted loop playsinline>
+                <source src="mixkit-accelerating-car-dashboard-64-full-hd.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+        
+        <div class="hero-slider">
+            <div class="slide active" data-slide="0">
+                <div class="slide-content">
+                    <h1 class="hero-title">Featured Cars</h1>
+                    <p class="hero-subtitle">Eng yaxshi va eng zamonaviy mashinalar</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary">Ko'rish</button>
+                        <button class="btn btn-secondary">Sotib olish</button>
+                        <button class="btn btn-outline">Bog'lanish</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="slide" data-slide="1">
+                <div class="slide-content">
+                    <h1 class="hero-title">Season Offers</h1>
+                    <p class="hero-subtitle">Mavsumiy chegirmalar va maxsus takliflar</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary">Ko'rish</button>
+                        <button class="btn btn-secondary">Sotib olish</button>
+                        <button class="btn btn-outline">Bog'lanish</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="slide" data-slide="2">
+                <div class="slide-content">
+                    <h1 class="hero-title">Luxury Collections</h1>
+                    <p class="hero-subtitle">Premium brendlar va eksklyuziv modellar</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary">Ko'rish</button>
+                        <button class="btn btn-secondary">Sotib olish</button>
+                        <button class="btn btn-outline">Bog'lanish</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="slider-controls">
+            <button class="slider-btn prev" id="prevSlide">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <div class="slider-dots">
+                <span class="dot active" data-slide="0"></span>
+                <span class="dot" data-slide="1"></span>
+                <span class="dot" data-slide="2"></span>
+            </div>
+            <button class="slider-btn next" id="nextSlide">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- News Ticker -->
+    <div class="news-ticker">
+        <div class="ticker-label">
+            <i class="fas fa-newspaper"></i>
+            <span>Yangiliklar</span>
+        </div>
+        <div class="ticker-content">
+            <div class="ticker-item">
+                <span class="ticker-badge">Yangi</span>
+                <a href="#news">New Ferrari SF90 launched - Check out the latest supercar</a>
+            </div>
+            <div class="ticker-item">
+                <span class="ticker-badge">Yangi</span>
+                <a href="#news">Tesla Model S Plaid arrives in Uzbekistan</a>
+            </div>
+            <div class="ticker-item">
+                <span class="ticker-badge">Review</span>
+                <a href="#news">2025 BMW 7 Series review - Luxury redefined</a>
+            </div>
+            <div class="ticker-item">
+                <span class="ticker-badge">Yangi</span>
+                <a href="#news">Lamborghini Revuelto - The future of supercars</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Cars Slider -->
+    <section class="featured-cars-section" id="premium">
+        <div class="container">
+            <h2 class="section-title">Premium Mashinalar</h2>
+            <div class="featured-slider">
+                <div class="featured-slide">
+                    <div class="featured-card">
+                        <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800" alt="Ferrari">
+                        <div class="featured-overlay">
+                            <h3>Ferrari F8 Tributo</h3>
+                            <p class="featured-price">$350,000</p>
+                            <button class="btn btn-primary">Ko'rish</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="featured-slide">
+                    <div class="featured-card">
+                        <img src="https://images.unsplash.com/photo-1617531653332-bd46c24cf206?w=800" alt="Lamborghini">
+                        <div class="featured-overlay">
+                            <h3>Lamborghini Aventador</h3>
+                            <p class="featured-price">$400,000</p>
+                            <button class="btn btn-primary">Ko'rish</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="featured-slide">
+                    <div class="featured-card">
+                        <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?w=800" alt="Tesla">
+                        <div class="featured-overlay">
+                            <h3>Tesla Model S Plaid</h3>
+                            <p class="featured-price">$120,000</p>
+                            <button class="btn btn-primary">Ko'rish</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cars Catalog Section -->
+    <section class="catalog-section" id="catalog">
+        <div class="container">
+            <div class="catalog-layout">
+                <!-- Filters Sidebar -->
+                <aside class="filters-sidebar">
+                    <h3>Filtrlar</h3>
+                    
+                    <div class="filter-group">
+                        <h4>Brend</h4>
+                        <div class="filter-checkboxes">
+                            <label><input type="checkbox" value="toyota"> Toyota</label>
+                            <label><input type="checkbox" value="bmw"> BMW</label>
+                            <label><input type="checkbox" value="mercedes"> Mercedes</label>
+                            <label><input type="checkbox" value="ferrari"> Ferrari</label>
+                            <label><input type="checkbox" value="lamborghini"> Lamborghini</label>
+                            <label><input type="checkbox" value="porsche"> Porsche</label>
+                            <label><input type="checkbox" value="tesla"> Tesla</label>
+                            <label><input type="checkbox" value="audi"> Audi</label>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h4>Tur</h4>
+                        <div class="filter-checkboxes">
+                            <label><input type="checkbox" value="sedan"> Sedan</label>
+                            <label><input type="checkbox" value="suv"> SUV</label>
+                            <label><input type="checkbox" value="coupe"> Coupe</label>
+                            <label><input type="checkbox" value="sport"> Sport</label>
+                            <label><input type="checkbox" value="electric"> Electric</label>
+                            <label><input type="checkbox" value="hybrid"> Hybrid</label>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h4>Yil</h4>
+                        <div class="year-range">
+                            <input type="number" id="yearFrom" placeholder="2000" min="2000" max="2025">
+                            <span>-</span>
+                            <input type="number" id="yearTo" placeholder="2025" min="2000" max="2025">
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h4>Narx (USD)</h4>
+                        <div class="price-range-filter">
+                            <input type="range" id="catalogPriceMin" min="0" max="500000" value="0" step="1000">
+                            <input type="range" id="catalogPriceMax" min="0" max="500000" value="500000" step="1000">
+                            <div class="price-display-filter">
+                                <span>$<span id="catalogPriceMinVal">0</span></span> - 
+                                <span>$<span id="catalogPriceMaxVal">500,000</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h4>Rang</h4>
+                        <div class="color-filters">
+                            <span class="color-chip" data-color="black" style="background: #000;"></span>
+                            <span class="color-chip" data-color="white" style="background: #fff; border: 1px solid #ccc;"></span>
+                            <span class="color-chip" data-color="red" style="background: #ff0000;"></span>
+                            <span class="color-chip" data-color="blue" style="background: #0066ff;"></span>
+                            <span class="color-chip" data-color="silver" style="background: #c0c0c0;"></span>
+                            <span class="color-chip" data-color="gray" style="background: #808080;"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h4>Dvigatel</h4>
+                        <div class="filter-checkboxes">
+                            <label><input type="checkbox" value="petrol"> Petrol</label>
+                            <label><input type="checkbox" value="diesel"> Diesel</label>
+                            <label><input type="checkbox" value="electric"> Electric</label>
+                            <label><input type="checkbox" value="hybrid"> Hybrid</label>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-block" id="applyFilters">Filtrlarni qo'llash</button>
+                    <button class="btn btn-outline btn-block" id="resetFilters">Tozalash</button>
+                </aside>
+                
+                <!-- Cars Grid -->
+                <div class="catalog-main">
+                    <div class="catalog-header">
+                        <h2>Mashinalar katalogi</h2>
+                        <div class="catalog-controls">
+                            <div class="sort-select">
+                                <label>Saralash:</label>
+                                <select id="sortBy">
+                                    <option value="popularity">Mashhurligi</option>
+                                    <option value="price-low">Narx: Pastdan yuqoriga</option>
+                                    <option value="price-high">Narx: Yuqoridan pastga</option>
+                                    <option value="year-new">Yil: Yangi</option>
+                                    <option value="year-old">Yil: Eski</option>
+                                </select>
+                            </div>
+                            <div class="currency-select">
+                                <label>Valyuta:</label>
+                                <select id="currencySelect">
+                                    <option value="usd">USD</option>
+                                    <option value="uzs">UZS</option>
+                                    <option value="eur">EUR</option>
+                                </select>
+                            </div>
+                            <div class="view-actions">
+                                <button class="view-btn active" data-view="grid"><i class="fas fa-th"></i></button>
+                                <button class="view-btn" data-view="list"><i class="fas fa-list"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="cars-grid" id="carsGrid">
+                        <!-- Car cards will be generated by JavaScript -->
+                    </div>
+                    
+                    <div class="pagination" id="pagination">
+                        <!-- Pagination will be generated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Car Comparison Section -->
+    <section class="comparison-section" id="comparison">
+        <div class="container">
+            <h2 class="section-title">Mashinalarni Solishtirish</h2>
+            <div class="comparison-controls">
+                <div class="comparison-select">
+                    <label>Mashina 1:</label>
+                    <select id="compareCar1" class="compare-select">
+                        <option value="">Tanlang...</option>
+                    </select>
+                </div>
+                <div class="comparison-select">
+                    <label>Mashina 2:</label>
+                    <select id="compareCar2" class="compare-select">
+                        <option value="">Tanlang...</option>
+                    </select>
+                </div>
+                <div class="comparison-select">
+                    <label>Mashina 3:</label>
+                    <select id="compareCar3" class="compare-select">
+                        <option value="">Tanlang...</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" id="compareBtnAction">Solishtirish</button>
+            </div>
+            
+            <div class="comparison-table-container" id="comparisonTable">
+                <div class="comparison-placeholder">
+                    <i class="fas fa-balance-scale"></i>
+                    <p>Solishtirish uchun kamida 2 ta mashina tanlang</p>
+                </div>
+            </div>
+            
+            <div class="comparison-actions" id="comparisonActions" style="display: none;">
+                <button class="btn btn-secondary" id="exportPDF">
+                    <i class="fas fa-file-pdf"></i> PDF Export
+                </button>
+                <button class="btn btn-outline" id="shareComparison">
+                    <i class="fas fa-share-alt"></i> Share Link
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analytics Section -->
+    <section class="analytics-section" id="analytics">
+        <div class="container">
+            <h2 class="section-title">Mashina Statistikasi</h2>
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <h3>Mashhur Brendlar</h3>
+                    <canvas id="brandsChart"></canvas>
+                </div>
+                <div class="analytics-card">
+                    <h3>Narx Taqsimoti</h3>
+                    <canvas id="priceChart"></canvas>
+                </div>
+                <div class="analytics-card">
+                    <h3>Dvigatel Turlari</h3>
+                    <canvas id="engineChart"></canvas>
+                </div>
+                <div class="analytics-card">
+                    <h3>Mashina Turlari</h3>
+                    <canvas id="typeChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Virtual Car Configurator -->
+    <section class="configurator-section" id="configurator">
+        <div class="container">
+            <h2 class="section-title">Mashina Konfiguratori</h2>
+            <div class="configurator-layout">
+                <div class="configurator-preview">
+                    <div class="car-preview-3d" id="carPreview3D">
+                        <img id="configCarImage" src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800" alt="Car Preview">
+                        <div class="preview-controls">
+                            <button class="preview-btn" id="rotateLeft"><i class="fas fa-undo"></i></button>
+                            <button class="preview-btn" id="rotateRight"><i class="fas fa-redo"></i></button>
+                            <button class="preview-btn" id="resetView"><i class="fas fa-home"></i></button>
+                        </div>
+                    </div>
+                    <div class="price-summary">
+                        <div class="price-breakdown" id="priceBreakdown">
+                            <div class="price-item">
+                                <span>Asosiy narx:</span>
+                                <span id="basePrice">$0</span>
+                            </div>
+                            <div class="price-item">
+                                <span>Opsiyalar:</span>
+                                <span id="optionsPrice">$0</span>
+                            </div>
+                            <div class="price-total">
+                                <span>Jami:</span>
+                                <span id="totalPrice">$0</span>
+                            </div>
+                        </div>
+                        <div class="configurator-cta">
+                            <button class="btn btn-primary" id="configBuyNow">Sotib olish</button>
+                            <button class="btn btn-secondary" id="configRequestQuote">Taklif so'rash</button>
+                            <button class="btn btn-outline" id="configSave">Saqlash</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="configurator-options">
+                    <div class="config-tabs">
+                        <button class="config-tab active" data-tab="model">Model</button>
+                        <button class="config-tab" data-tab="exterior">Tashqi</button>
+                        <button class="config-tab" data-tab="interior">Ichki</button>
+                        <button class="config-tab" data-tab="packages">Paketlar</button>
+                    </div>
+                    
+                    <div class="config-content">
+                        <!-- Model Selection -->
+                        <div class="config-panel active" id="panel-model">
+                            <h3>Mashina modelini tanlang</h3>
+                            <div class="model-grid">
+                                <div class="model-option" data-model="ferrari-f8">
+                                    <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400" alt="Ferrari F8">
+                                    <h4>Ferrari F8 Tributo</h4>
+                                    <p>$350,000</p>
+                                </div>
+                                <div class="model-option" data-model="lamborghini-aventador">
+                                    <img src="https://images.unsplash.com/photo-1617531653332-bd46c24cf206?w=400" alt="Lamborghini">
+                                    <h4>Lamborghini Aventador</h4>
+                                    <p>$400,000</p>
+                                </div>
+                                <div class="model-option" data-model="tesla-model-s">
+                                    <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?w=400" alt="Tesla">
+                                    <h4>Tesla Model S Plaid</h4>
+                                    <p>$120,000</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Exterior Options -->
+                        <div class="config-panel" id="panel-exterior">
+                            <h3>Tashqi ko'rinish</h3>
+                            
+                            <div class="option-group">
+                                <h4>Rang</h4>
+                                <div class="color-options">
+                                    <div class="color-option active" data-color="red" style="background: #ff0000;"></div>
+                                    <div class="color-option" data-color="black" style="background: #000;"></div>
+                                    <div class="color-option" data-color="white" style="background: #fff; border: 2px solid #ccc;"></div>
+                                    <div class="color-option" data-color="blue" style="background: #0066ff;"></div>
+                                    <div class="color-option" data-color="yellow" style="background: #ffd700;"></div>
+                                    <div class="color-option" data-color="silver" style="background: #c0c0c0;"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="option-group">
+                                <h4>G'ildiraklar</h4>
+                                <div class="wheel-options">
+                                    <div class="wheel-option" data-wheel="standard">
+                                        <img src="https://via.placeholder.com/100x100/333/fff?text=Standard" alt="Standard">
+                                        <span>Standard</span>
+                                        <span class="wheel-price">+$0</span>
+                                    </div>
+                                    <div class="wheel-option" data-wheel="sport">
+                                        <img src="https://via.placeholder.com/100x100/666/fff?text=Sport" alt="Sport">
+                                        <span>Sport</span>
+                                        <span class="wheel-price">+$5,000</span>
+                                    </div>
+                                    <div class="wheel-option" data-wheel="premium">
+                                        <img src="https://via.placeholder.com/100x100/999/fff?text=Premium" alt="Premium">
+                                        <span>Premium</span>
+                                        <span class="wheel-price">+$10,000</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="option-group">
+                                <h4>Body Kit</h4>
+                                <div class="bodykit-options">
+                                    <label class="option-checkbox">
+                                        <input type="checkbox" data-option="spoiler" data-price="8000">
+                                        <span>Sport Spoiler (+$8,000)</span>
+                                    </label>
+                                    <label class="option-checkbox">
+                                        <input type="checkbox" data-option="diffuser" data-price="5000">
+                                        <span>Carbon Diffuser (+$5,000)</span>
+                                    </label>
+                                    <label class="option-checkbox">
+                                        <input type="checkbox" data-option="side-skirts" data-price="6000">
+                                        <span>Side Skirts (+$6,000)</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Interior Options -->
+                        <div class="config-panel" id="panel-interior">
+                            <h3>Ichki dizayn</h3>
+                            
+                            <div class="option-group">
+                                <h4>O'rindiq materiali</h4>
+                                <div class="seat-options">
+                                    <div class="seat-option" data-seat="leather">
+                                        <img src="https://via.placeholder.com/150x100/8B4513/fff?text=Leather" alt="Leather">
+                                        <span>Leather</span>
+                                        <span class="seat-price">+$0</span>
+                                    </div>
+                                    <div class="seat-option" data-seat="sport">
+                                        <img src="https://via.placeholder.com/150x100/000/fff?text=Sport" alt="Sport">
+                                        <span>Sport Seats</span>
+                                        <span class="seat-price">+$7,000</span>
+                                    </div>
+                                    <div class="seat-option" data-seat="carbon">
+                                        <img src="https://via.placeholder.com/150x100/333/fff?text=Carbon" alt="Carbon">
+                                        <span>Carbon Fiber</span>
+                                        <span class="seat-price">+$12,000</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="option-group">
+                                <h4>Dashboard</h4>
+                                <div class="dashboard-options">
+                                    <label class="option-radio">
+                                        <input type="radio" name="dashboard" value="digital" data-price="0">
+                                        <span>Digital Display</span>
+                                    </label>
+                                    <label class="option-radio">
+                                        <input type="radio" name="dashboard" value="classic" data-price="0" checked>
+                                        <span>Classic</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="option-group">
+                                <h4>Ambient Lighting</h4>
+                                <div class="lighting-options">
+                                    <div class="lighting-color" data-color="#ff0000" style="background: #ff0000;"></div>
+                                    <div class="lighting-color" data-color="#00ff00" style="background: #00ff00;"></div>
+                                    <div class="lighting-color" data-color="#0000ff" style="background: #0000ff;"></div>
+                                    <div class="lighting-color" data-color="#ffff00" style="background: #ffff00;"></div>
+                                    <div class="lighting-color" data-color="#ff00ff" style="background: #ff00ff;"></div>
+                                    <div class="lighting-color" data-color="#00ffff" style="background: #00ffff;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Packages -->
+                        <div class="config-panel" id="panel-packages">
+                            <h3>Paketlar va opsiyalar</h3>
+                            
+                            <div class="package-options">
+                                <div class="package-card">
+                                    <h4>Safety Package</h4>
+                                    <ul>
+                                        <li>Advanced driver assistance</li>
+                                        <li>360° camera system</li>
+                                        <li>Blind spot monitoring</li>
+                                    </ul>
+                                    <div class="package-price">+$15,000</div>
+                                    <label class="package-checkbox">
+                                        <input type="checkbox" data-package="safety" data-price="15000">
+                                        <span>Qo'shish</span>
+                                    </label>
+                                </div>
+                                
+                                <div class="package-card">
+                                    <h4>Entertainment Package</h4>
+                                    <ul>
+                                        <li>Premium audio system</li>
+                                        <li>Rear seat screens</li>
+                                        <li>Wireless charging</li>
+                                    </ul>
+                                    <div class="package-price">+$12,000</div>
+                                    <label class="package-checkbox">
+                                        <input type="checkbox" data-package="entertainment" data-price="12000">
+                                        <span>Qo'shish</span>
+                                    </label>
+                                </div>
+                                
+                                <div class="package-card">
+                                    <h4>Performance Package</h4>
+                                    <ul>
+                                        <li>Sport exhaust system</li>
+                                        <li>Upgraded engine tune</li>
+                                        <li>Track mode</li>
+                                    </ul>
+                                    <div class="package-price">+$25,000</div>
+                                    <label class="package-checkbox">
+                                        <input type="checkbox" data-package="performance" data-price="25000">
+                                        <span>Qo'shish</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <h2 class="section-title">Xizmatlarimiz</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Leasing</h3>
+                    <p>Mashinalarni leasing orqali sotib olish imkoniyati</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-tools"></i>
+                    <h3>Ta'mirlash</h3>
+                    <p>Professional ta'mirlash xizmatlari</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Garantiya</h3>
+                    <p>Keng qamrovli garantiya xizmatlari</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-car-crash"></i>
+                    <h3>Sug'urta</h3>
+                    <p>Mashina sug'urtasi xizmatlari</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog/News Section -->
+    <section class="blog-section" id="news">
+        <div class="container">
+            <h2 class="section-title">Yangiliklar va Blog</h2>
+            <div class="blog-grid">
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800" alt="Blog">
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">Electric Cars</span>
+                        <h3>Elektromobillar kelajagi</h3>
+                        <p>Elektromobillar sanoatining rivojlanishi va yangi texnologiyalar...</p>
+                        <div class="blog-meta">
+                            <span><i class="fas fa-calendar"></i> 15 Yanvar, 2024</span>
+                            <a href="#" class="read-more">Batafsil <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800" alt="Blog">
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">Luxury</span>
+                        <h3>Premium mashinalar tendentsiyalari</h3>
+                        <p>2024 yil premium mashinalar bozoridagi asosiy tendentsiyalar...</p>
+                        <div class="blog-meta">
+                            <span><i class="fas fa-calendar"></i> 10 Yanvar, 2024</span>
+                            <a href="#" class="read-more">Batafsil <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800" alt="Blog">
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">Reviews</span>
+                        <h3>BMW M5 tekshiruvi</h3>
+                        <p>BMW M5 ning batafsil tekshiruvi va xususiyatlari...</p>
+                        <div class="blog-meta">
+                            <span><i class="fas fa-calendar"></i> 5 Yanvar, 2024</span>
+                            <a href="#" class="read-more">Batafsil <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Kontaktlar</h2>
+            <div class="contact-layout">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Telefon</h4>
+                            <p>+998 90 123 45 67</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@premiumauto.uz</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Manzil</h4>
+                            <p>Toshkent shahar, Amir Temur ko'chasi 123</p>
+                        </div>
+                    </div>
+                    <div class="contact-map">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2996.3630743804!2d69.240562315424!3d41.311084979270!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38ae8b0cc379e9c3%3A0xa5a9323b4aa5cb98!2sTashkent!5e0!3m2!1sen!2s!4v1234567890" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+                
+                <div class="contact-forms">
+                    <div class="form-tabs">
+                        <button class="form-tab-btn active" data-form="contact">Kontakt</button>
+                        <button class="form-tab-btn" data-form="testdrive">Test Drive</button>
+                        <button class="form-tab-btn" data-form="booking">Buyurtma</button>
+                    </div>
+                    
+                    <!-- Contact Form -->
+                    <form class="contact-form active" id="contactForm">
+                        <div class="form-group">
+                            <input type="text" placeholder="Ism" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Familiya" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Telefon" required>
+                        </div>
+                        <div class="form-group">
+                            <select required>
+                                <option value="">Mavzu tanlang</option>
+                                <option value="general">Umumiy savol</option>
+                                <option value="purchase">Sotib olish</option>
+                                <option value="testdrive">Test Drive</option>
+                                <option value="service">Xizmatlar</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Xabar" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Yuborish</button>
+                    </form>
+                    
+                    <!-- Test Drive Form -->
+                    <form class="contact-form" id="testDriveForm">
+                        <div class="form-group">
+                            <select id="testDriveCar" required>
+                                <option value="">Mashina tanlang</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Ism" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Familiya" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Telefon" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="date" id="testDriveDate" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="time" id="testDriveTime" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Qo'shimcha so'rovlar" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Test Drive so'rash</button>
+                    </form>
+                    
+                    <!-- Booking Form -->
+                    <form class="contact-form" id="bookingForm">
+                        <div class="form-group">
+                            <select id="bookingCar" required>
+                                <option value="">Mashina tanlang</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Ism" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Familiya" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Telefon" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Qo'shimcha ma'lumotlar" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Buyurtma berish</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Premium Auto</h3>
+                    <p>Biz premium mashinalar bozorida yetakchi kompaniyamiz. Sizga eng yaxshi xizmatlarni taqdim etamiz.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Tezkor havolalar</h4>
+                    <ul>
+                        <li><a href="#home">Bosh sahifa</a></li>
+                        <li><a href="#catalog">Mashinalar</a></li>
+                        <li><a href="#services">Xizmatlar</a></li>
+                        <li><a href="#news">Yangiliklar</a></li>
+                        <li><a href="#contact">Kontaktlar</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Xizmatlar</h4>
+                    <ul>
+                        <li><a href="#">Leasing</a></li>
+                        <li><a href="#">Ta'mirlash</a></li>
+                        <li><a href="#">Garantiya</a></li>
+                        <li><a href="#">Sug'urta</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Kontakt ma'lumotlari</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +998 90 123 45 67</li>
+                        <li><i class="fas fa-envelope"></i> info@premiumauto.uz</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Toshkent, Amir Temur ko'chasi 123</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <p>Yangiliklar va maxsus takliflar haqida xabar oling</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Email manzilingiz" required>
+                        <button type="submit" class="btn btn-primary">Obuna bo'lish</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Premium Auto. Barcha huquqlar himoyalangan.</p>
+                <div class="footer-links">
+                    <a href="#">Maxfiylik siyosati</a>
+                    <a href="#">Foydalanish shartlari</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Car Detail Modal -->
+    <div class="modal" id="carDetailModal">
+        <div class="modal-content car-detail-modal">
+            <span class="close-modal">&times;</span>
+            <div class="car-detail-content" id="carDetailContent">
+                <!-- Car details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Wishlist & Compare Buttons (Floating) -->
+    <div class="floating-actions">
+        <button class="floating-btn" id="wishlistBtn" title="Saqlanganlar">
+            <i class="fas fa-heart"></i>
+            <span class="badge" id="wishlistCount">0</span>
+        </button>
+        <button class="floating-btn" id="compareBtn" title="Solishtirish">
+            <i class="fas fa-balance-scale"></i>
+            <span class="badge" id="compareCount">0</span>
+        </button>
+    </div>
+
+    <!-- Login/Register Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login">Kirish</button>
+                <button class="tab-btn" data-tab="register">Ro'yxatdan o'tish</button>
+            </div>
+            
+            <div class="auth-form active" id="loginForm">
+                <h2>Kirish</h2>
+                <form>
+                    <div class="form-group">
+                        <label>Email yoki telefon</label>
+                        <input type="text" placeholder="Email yoki telefon raqam" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Parol</label>
+                        <input type="password" placeholder="Parol" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Kirish</button>
+                    <p class="auth-link">Parolni unutdingizmi? <a href="#">Tiklash</a></p>
+                </form>
+            </div>
+            
+            <div class="auth-form" id="registerForm">
+                <h2>Ro'yxatdan o'tish</h2>
+                <form>
+                    <div class="form-group">
+                        <label>Ism</label>
+                        <input type="text" placeholder="Ismingiz" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="Email manzil" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Telefon</label>
+                        <input type="tel" placeholder="+998 XX XXX XX XX" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Parol</label>
+                        <input type="password" placeholder="Parol" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Parolni tasdiqlash</label>
+                        <input type="password" placeholder="Parolni qayta kiriting" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Ro'yxatdan o'tish</button>
+                    <p class="auth-link">Allaqachon hisobingiz bormi? <a href="#" class="switch-tab" data-tab="login">Kirish</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
